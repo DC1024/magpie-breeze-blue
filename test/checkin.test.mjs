@@ -26,6 +26,7 @@ test('真实领取响应解析 credits_issued 和供应商重置时间', async (
 test('already_claimed 布尔标记映射 done，保留重置时间', async () => {
   const result = await claimDailyCredits({
     cookie: COOKIE,
+    now: Date.parse('2026-11-13T01:00:00Z'),
     fetchImpl: async () => jsonResponse(200, {
       claimed: false, already_claimed: true, credits_issued: 0,
       daily_claim_next_reset_at: '2026-11-14T00:00:00Z',
